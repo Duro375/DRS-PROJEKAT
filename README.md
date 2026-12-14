@@ -11,7 +11,7 @@ cd backend
 python -m pip install --user pipenv 
 python -m pip install -r requirements.txt 
 python -m pipenv install
-python -m pipenv run flask --app main run --debug
+python -m pipenv run flask --app app run --debug
 <!-- samo poslednja i prva linija za svako naknadno pokretanje -->
 ```
 
