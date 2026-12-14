@@ -1,25 +1,34 @@
 import os
 from dotenv import load_dotenv
 from pathlib import Path
+
 from flask import Flask
 from flask import request
-from peewee import PostgresqlDatabase
+
+from sqlalchemy import URL, create_engine, select
+from sqlalchemy.orm import Session
+
 import cloudinary
 import cloudinary.uploader
-import cloudinary.api
+
+from Models.testModel import Test
 
 app = Flask(__name__)
 load_dotenv(Path(__file__).with_name("secrets.env"))
 
-db = PostgresqlDatabase(
-    os.environ["DB_NAME"],
-    user=os.environ["DB_USER"],
+# za bazu, koristi se sqlalchemy
+url = URL.create(
+    "postgresql+psycopg2",
+    username=os.environ["DB_USER"],
     password=os.environ["DB_PASSWORD"],
     host=os.environ["DB_HOST"],
     port=int(os.environ["DB_PORT"]),
-    sslmode="require",
+    database=os.environ["DB_NAME"],
+    query={"sslmode": "require"},
 )
+engine = create_engine(url, pool_pre_ping=True)
 
+# za cloudinary
 cloudinary.config(
     cloud_name=os.environ["CLOUD_NAME"],
     api_key=os.environ["API_KEY"],
@@ -27,15 +36,7 @@ cloudinary.config(
     secure=True,
 )
 
-@app.before_request
-def otvori_konekciju():
-    db.connect(reuse_if_open=True)
-
-@app.teardown_request
-def zatvori_konekciju(greska):
-    if not db.is_closed():
-        db.close()
-
+# primer upload slike
 @app.route("/api/upload", methods=["POST"])
 def upload():
     fajl = request.files.get("slika")
@@ -50,16 +51,18 @@ def upload():
 
     return {"image_url": urlSlike}, 201
 
+# primer skidanja slike
 @app.route("/api/testImage")
 def testImageRuta():
     url = cloudinary.CloudinaryImage("samples/animals/three-dogs").build_url(secure=True);
     return {"image_url": url}
 
+# primer sqlalchemy select number from Test tabele
 @app.route("/api/test")
 def testRuta():
-    res = db.execute_sql('SELECT number FROM "Test"')
-    brojevi = [int(red[0]) for red in res.fetchall()]
-    return {"test": brojevi}
+    with Session(engine) as session:
+        brojevi = session.scalars(select(Test.number)).all()
+    return {"test": list(brojevi)}
 
 @app.route("/")
 def defaultRuta():
