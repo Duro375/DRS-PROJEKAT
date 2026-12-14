@@ -14,7 +14,8 @@ import cloudinary.uploader
 from Models.testModel import Test
 
 app = Flask(__name__)
-load_dotenv(Path(__file__).with_name("secrets.env"))
+load_dotenv(Path(__file__).with_name("secrets.env"))   # lokalno
+load_dotenv("/etc/secrets/secrets.env")                # za render
 
 # za bazu, koristi se sqlalchemy
 url = URL.create(
