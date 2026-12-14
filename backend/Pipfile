@@ -9,6 +9,8 @@ peewee = "*"
 psycopg2-binary = "*"
 gunicorn = "*"
 flask-sock = "*"
+cloudinary = "*"
+python-dotenv = "*"
 
 [dev-packages]
 
