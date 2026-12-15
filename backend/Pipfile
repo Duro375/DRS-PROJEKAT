@@ -12,6 +12,7 @@ flask-sock = "*"
 cloudinary = "*"
 python-dotenv = "*"
 sqlalchemy = "*"
+redis = "*"
 
 [dev-packages]
 
