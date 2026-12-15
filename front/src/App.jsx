@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { LoginForm } from '../components/auth/LoginForm';
 
 function App() {
   const [test, setTest] = useState([])
@@ -47,7 +48,7 @@ function App() {
     setSlikaUpload(data.image_url);
   }
   return (
-  <div>
+  /*<div>
     {test.map((red, i) => (
       <p key={i}>{red}</p>
     ))}
@@ -60,7 +61,12 @@ function App() {
       <input type="file" accept="image/*" onChange={posalji} />
       {slikaUpload && <img src={slikaUpload} alt="Uploadovana slika" width={400} crossOrigin="anonymous" />}
     </div>
-  </div>
+
+    
+  </div>*/
+  <main class="login-page">
+    <LoginForm />
+  </main>
   
   )
 }
