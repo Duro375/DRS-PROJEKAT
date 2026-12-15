@@ -1,0 +1,11 @@
+:root {
+    --background: #F3DC8C;
+    --foreground: #DFA80D;
+    --tab-background: #254D0E;
+    --tab-foreground: #BFD060;
+}
+
+
+body {
+  background: var(--background);
+}
