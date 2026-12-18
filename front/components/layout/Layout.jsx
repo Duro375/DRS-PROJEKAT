@@ -1,0 +1,116 @@
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { getAuthInfo } from "../../utils/auth";
+import logo from "../../src/logo.png";
+import placeholder from "../../src/placeholder.png";
+
+// U Layour se upisuju razliciti linkovi u zavisnosti od toga da li je korisnik ulogovan i koja mu je uloga.
+// Uglavnom, po ovom primeru se registruju sve rute, i u gornjem tabu se prikazuju u zavisnosti statusa naloga
+// Ako nekoj stranici ima pristup vise uloga, onda se ona registruje u vise nav array-a. Na primer, stranica /trails je dostupna svima, pa je registrovana u sva cetiri nav array-a.
+// Samo se registruju, i odmah su dostupne u tab-u gore
+const guestNav = [
+  { to: "/test", label: "Test podataka - obrisati kasnije" },
+  { to: "/trails", label: "Trails" }
+];
+
+const readerNav = [
+  { to: "/test", label: "Test podataka - obrisati kasnije" },
+  { to: "/trails", label: "Trails" },
+  { to: "/fav_trails", label: "Favorite Trails" },
+  { to: "/hike_logs", label: "Hike Logs" },
+];
+
+const authorNav = [
+  { to: "/test", label: "Test podataka - obrisati kasnije" },
+  { to: "/trails", label: "Trails" },
+  { to: "/your_trails", label: "Your Trails" },
+]
+
+const adminNav = [
+  { to: "/admin/", label: "Admin Dashboard" },
+  { to: "/test", label: "Test podataka - obrisati kasnije" },
+  { to: "/trails", label: "Trails" },
+];
+
+export default function Layout() {
+  const navigate = useNavigate();
+  const { isAuthenticated, role } = getAuthInfo();
+  const nav =
+    role === "admin"
+      ? adminNav
+      : role === "author"
+        ? authorNav
+        : isAuthenticated
+          ? readerNav
+          : guestNav;
+
+  const logout = () => {
+    localStorage.removeItem("token");
+    navigate("/", { replace: true });
+  };
+
+  return (
+    <div className="layout">
+      <header className="layout-header">
+        <div className="layout-header-inner">
+          {/* LEFT - Logo */}
+          <div className="layout-brand">
+            <div className="layout-logo-box">
+              <img src={logo} className="layout-logo-img" />
+            </div>
+
+            <button className="layout-title" onClick={() => navigate("/")}>
+              PR Hiking 
+            </button>
+          </div>
+
+          {/* CENTER - Navigation */}
+          <nav className="layout-nav">
+            {nav.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end
+                className={({ isActive }) =>
+                  isActive
+                    ? "layout-nav-link layout-nav-link-active"
+                    : "layout-nav-link"
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+
+          {/* RIGHT - User */}
+          <div className="layout-user">
+            {isAuthenticated && (
+              <div className="layout-user-actions">
+                <button
+                  onClick={() =>
+                    navigate(role === "admin" ? "/admin_info" : "/user_info")
+                  }
+                  className="layout-avatar-button"
+                >
+                  <img src={placeholder} className="layout-avatar-img" alt="Profile" />
+                </button>
+              </div>
+            )}
+
+            <button
+              onClick={isAuthenticated ? logout : () => navigate("/login")}
+              className="layout-auth-button"
+            >
+              {isAuthenticated ? "Log out" : "Log in"}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main className="layout-main main-scroll">
+        <div className="layout-content">
+          <Outlet />
+        </div>
+      </main>
+    </div>
+  );
+}

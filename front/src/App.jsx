@@ -1,19 +1,28 @@
-
 import { useState, useEffect } from 'react'
 import { LoginForm } from '../components/auth/LoginForm';
+import { RegisterForm } from '../components/auth/RegisterForm';
 import { Routes, Route, Navigate } from "react-router-dom";
 import TestPage from "./pages/TestPage"
-import RegisterPage from "./pages/TestRegistrationPage"
 import AdminPage from "./pages/TestAdmin"
+import ProtectedRoute from "../components/protected_route/ProtectedRoute";
+import LandingPage from "./pages/LandingPage"
+import Layout from "../components/layout/Layout";
+
+// Tu se registruju sve rute koje su dostupne u aplikaciji. Za svaku rutu se navodi putanja i komponenta koja se prikazuje kada korisnik poseti tu putanju.
+// Rute se registruju u <ProtectedRoute> komponenti koja proverava da li korisnik ima pristup toj ruti. Ako korisnik nema pristup, prikazuje se poruka o nedostatku dozvole i dugme za odjavu.
+// Polje requiredRole se popunjava u zavisnosti od toga za sta je komponenta odnosno : all_roles za guests, admin za admina
+// author za autore i reader za obicne korisnike
 
 export default function App() {
   return (
     <Routes>
-      <Route path="/"     element={<TestPage />} />
-      <Route path="/test" element={<TestPage />} />
-      <Route path="/reg" element={<RegisterPage />} />
-      <Route path="/admin" element={<AdminPage />} />
-
+      <Route path="/login" element={<LoginForm />} />
+      <Route path="/register" element={<RegisterForm />} />
+      <Route element={<Layout />}>
+        <Route path="/test" element={<ProtectedRoute requiredRole="all_roles"><TestPage /></ProtectedRoute>} />
+        <Route path="/admin" element={<ProtectedRoute requiredRole="admin"><AdminPage /></ProtectedRoute>} />
+        <Route path="/" element={<LandingPage />} />
+      </Route>
     </Routes>
   );
 }

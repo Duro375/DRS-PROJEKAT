@@ -64,6 +64,19 @@ class AuthService:
 
         return self.auth_repo.register(user)
 
+    def login(self, email: str, password: str) -> Result[User | None]:
+        email = email.strip().lower()
+        if not email or not password or len(password.encode("utf-8")) > MAX_PASSWORD_BYTES:
+            return Result[None](ResultType.failed, "Invalid email or password", None)
+
+        user = self.auth_repo.find_by_email(email)
+        if user is None or not bcrypt.checkpw(
+            password.encode("utf-8"), user.password_hash.encode("utf-8")
+        ):
+            return Result[None](ResultType.failed, "Invalid email or password", None)
+
+        return Result[User](ResultType.success, "Login successful", user)
+
     # funkcija da proveri da li je string samo prazna mesta, cleanup
     @staticmethod
     def _clean(value: Optional[str]) -> Optional[str]:
