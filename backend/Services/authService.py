@@ -59,7 +59,7 @@ class AuthService:
             street=street,
             street_number=street_number,
             image_id=image_id,
-            role=UserRole.admin,
+            role=UserRole.reader,
         )
 
         return self.auth_repo.register(user)
