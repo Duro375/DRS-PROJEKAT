@@ -20,6 +20,7 @@ python -m pipenv run flask --app app run --debug
 ```bash
 cd front
 npm install 
+npm install react-router-dom
 npm run dev
 <!-- samo poslednja i prva linija za svako naknadno pokretanje -->
 ```

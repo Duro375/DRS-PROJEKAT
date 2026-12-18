@@ -13,6 +13,8 @@ cloudinary = "*"
 python-dotenv = "*"
 sqlalchemy = "*"
 redis = "*"
+bcrypt = "*"
+flask-jwt-extended = "*"
 
 [dev-packages]
 
