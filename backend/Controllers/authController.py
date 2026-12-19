@@ -29,6 +29,33 @@ TOKEN_TTL = 600
 def create_auth_blueprint(get_auth_service: Callable[[], AuthService], red: redis) -> Blueprint:
     bp = Blueprint("auth", __name__, url_prefix="/api")
 
+    def create_session(user: User) -> dict:
+        token = create_access_token(
+            identity=str(user.id),
+            additional_claims={"role": user.role.value},
+        )
+        # ne bi bilo dobro da cuvamo ceo token u redis pa uzimamo id koji dobijemo iz tokena, pa to stavljamo kao kljuc
+        jti = decode_token(token)["jti"]
+        
+        # uzeo sam ovako da bi bilo jasnije kada gledamo u redis bazu da znamo sta je sta
+        key = f"session:{jti}"
+        red.hset(key, mapping={
+            "first_name": user.first_name,
+            "email": user.email,
+            "role": user.role.value,
+        })
+        red.expire(key, TOKEN_TTL)
+
+        # fromiranje povratnog requesta
+        return {
+            "token": token,
+            "user": {
+                "first_name": user.first_name,
+                "email": user.email,
+                "role": user.role.value,
+            },
+        }
+
     @bp.post("/register")
     def register():
         body = request.get_json(silent=True)
@@ -69,33 +96,26 @@ def create_auth_blueprint(get_auth_service: Callable[[], AuthService], red: redi
         user = res.data
         assert isinstance(user, User)
 
-        token = create_access_token(
-            identity=str(user.id),
-            additional_claims={"role": user.role.value},
-        )
+        # vracanje povratnog requesta
+        return jsonify(create_session(user)), 201
 
-        # ne bi bilo dobro da cuvamo ceo token u redis pa uzimamo id koji dobijemo iz tokena, pa to stavljamo kao kljuc
-        jti = decode_token(token)["jti"]
-        # uzeo sam ovako da bi bilo jasnije kada gledamo u redis bazu da znamo sta je sta
-        key = f"session:{jti}"
-        red.hset(key, mapping={
-            "first_name": user.first_name,
-            "email": user.email,
-            "role": user.role.value,
-        })
-        red.expire(key, TOKEN_TTL)
+    @bp.post("/login")
+    def login():
+        body = request.get_json(silent=True)
+        if not isinstance(body, dict):
+            return jsonify(message="Request body must be valid JSON"), 400
 
-        # fromiranje povratnog requesta
-        return (
-            jsonify(
-                token=token,
-                user={
-                    "first_name": user.first_name,
-                    "email": user.email,
-                    "role": user.role.value,
-                },
-            ),
-            201,
-        )
+        email = body.get("email")
+        password = body.get("password")
+        if not isinstance(email, str) or not isinstance(password, str):
+            return jsonify(message="email and password must be strings"), 400
+
+        res = get_auth_service().login(email=email, password=password)
+        if res.rt != ResultType.success:
+            return jsonify(message=res.message), 401
+
+        user = res.data
+        assert isinstance(user, User)
+        return jsonify(create_session(user)), 200
 
     return bp

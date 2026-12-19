@@ -4,6 +4,13 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  css: {
+    transformer: 'lightningcss',
+    lightningcss: {
+      drafts: { customMedia: true },
+    },
+  },
+  build: { cssMinify: 'lightningcss' },
   server: {
     proxy: {
       // later change with hosted addres for flask

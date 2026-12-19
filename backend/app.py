@@ -62,7 +62,7 @@ rdb = redis.Redis(
 
 # za flask app
 app = Flask(__name__)
-app.config["JWT_SECRET_KEY"] = "...iz env promenljive..."
+app.config["JWT_SECRET_KEY"] = os.environ["JWT_SECRET_KEY"]
 JWTManager(app)
 
 # kontrola sessija nad bazom, jedna sesija po zahtevu
@@ -79,7 +79,7 @@ def close_db(exc):
 
 # dodatne funkcije za controlere
 def get_auth_service():
-    return AuthService(AuthRepository(SessionLocal()))
+    return AuthService(AuthRepository(get_db()))
 
 # registracija ruta
 app.register_blueprint(create_auth_blueprint(get_auth_service,rdb))
