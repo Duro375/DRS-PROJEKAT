@@ -462,3 +462,104 @@ body {
   margin: 0 auto;
   padding: 2rem;
 }
+
+/*---------- Admin user list ----------*/
+.admin-users {
+  color: var(--tab-foreground);
+}
+
+.admin-users-table-wrapper {
+  overflow-x: auto;
+}
+
+.admin-users-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: color-mix(in srgb, var(--tab-background) 35%, transparent);
+}
+
+.admin-users-table th,
+.admin-users-table td {
+  padding: 0.75rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--tab-foreground) 30%, transparent);
+  text-align: left;
+}
+
+.admin-users-table th {
+  background-color: color-mix(in srgb, var(--tab-background) 70%, transparent);
+}
+
+.admin-users-table button {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--tab-foreground) 40%, transparent);
+  border-radius: 0.5rem;
+  color: var(--tab-foreground);
+  background-color: var(--tab-background);
+  cursor: pointer;
+}
+
+.admin-users-table button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.admin-users-error {
+  color: #880000;
+}
+
+.admin-users-success {
+  color: #245c32;
+}
+
+.delete-user-dialog {
+  width: min(28rem, calc(100% - 2rem));
+  margin: auto;
+  padding: 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--tab-foreground) 25%, transparent);
+  border-radius: 1rem;
+  color: var(--tab-foreground);
+  background: var(--background);
+  box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.25);
+}
+
+.delete-user-dialog::backdrop {
+  background: rgb(18 28 20 / 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.delete-user-dialog h2 {
+  margin-top: 0;
+}
+
+.delete-user-dialog p {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.delete-user-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.delete-user-dialog-actions button {
+  padding: 0.6rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--tab-foreground) 35%, transparent);
+  border-radius: 0.5rem;
+  color: var(--tab-foreground);
+  background: var(--tab-background);
+  font: inherit;
+  cursor: pointer;
+}
+
+.delete-user-dialog-actions .delete-user-confirm {
+  border-color: #8c2525;
+  color: #fff;
+  background: #8c2525;
+}
+
+.delete-user-dialog-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}

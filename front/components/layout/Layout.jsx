@@ -8,26 +8,26 @@ import placeholder from "../../src/placeholder.png";
 // Ako nekoj stranici ima pristup vise uloga, onda se ona registruje u vise nav array-a. Na primer, stranica /trails je dostupna svima, pa je registrovana u sva cetiri nav array-a.
 // Samo se registruju, i odmah su dostupne u tab-u gore
 const guestNav = [
-  { to: "/test", label: "Test podataka - obrisati kasnije" },
+  { to: "/test", label: "Test Data (remove later)" },
   { to: "/trails", label: "Trails" }
 ];
 
 const readerNav = [
-  { to: "/test", label: "Test podataka - obrisati kasnije" },
+  { to: "/test", label: "Test Data (remove later)" },
   { to: "/trails", label: "Trails" },
   { to: "/fav_trails", label: "Favorite Trails" },
   { to: "/hike_logs", label: "Hike Logs" },
 ];
 
 const authorNav = [
-  { to: "/test", label: "Test podataka - obrisati kasnije" },
+  { to: "/test", label: "Test Data (remove later)" },
   { to: "/trails", label: "Trails" },
   { to: "/your_trails", label: "Your Trails" },
 ]
 
 const adminNav = [
   { to: "/admin/", label: "Admin Dashboard" },
-  { to: "/test", label: "Test podataka - obrisati kasnije" },
+  { to: "/test", label: "Test Data (remove later)" },
   { to: "/trails", label: "Trails" },
 ];
 

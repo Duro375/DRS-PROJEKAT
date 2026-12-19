@@ -31,7 +31,7 @@ export function LoginForm() {
         localStorage.setItem("token", data.token);
         navigate("/");
       } catch {
-        setError("Server nije dostupan");
+        setError("The server is unavailable.");
       } finally {
         setLoading(false);
       }

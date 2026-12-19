@@ -22,6 +22,7 @@ from Controllers.adminController import create_admin_blueprint
 
 from Services.authService import AuthService
 
+from Repositories.adminRepo import AdminRepository
 from Repositories.authRepo import AuthRepository
 
 load_dotenv(Path(__file__).with_name("secrets.env"))   # lokalno
@@ -81,9 +82,12 @@ def close_db(exc):
 def get_auth_service():
     return AuthService(AuthRepository(get_db()))
 
+def get_admin_repository():
+    return AdminRepository(get_db())
+
 # registracija ruta
 app.register_blueprint(create_auth_blueprint(get_auth_service,rdb))
-app.register_blueprint(create_admin_blueprint(rdb))
+app.register_blueprint(create_admin_blueprint(rdb, get_admin_repository))
 
 
 
@@ -95,7 +99,7 @@ def upload():
     fajl = request.files.get("slika")
 
     if not fajl:
-        return {"greska": "Slika nije poslata"}, 400
+        return {"greska": "Image was not provided"}, 400
 
     rezultat = cloudinary.uploader.upload(fajl)
 

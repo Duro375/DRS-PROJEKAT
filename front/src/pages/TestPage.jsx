@@ -9,7 +9,7 @@ export default function TestPage() {
     // obican api poziv
     fetch("/api/test")
       .then((res) => {
-        if (!res.ok) console.error("greskaaaaaaaaaaaaaa")
+        if (!res.ok) console.error("Request failed")
         return res.json();
       })
       .then((data) => setTest(data.test))
@@ -19,14 +19,14 @@ export default function TestPage() {
     fetch("/api/testImage")
       .then((res) => {
         if (!res.ok){ 
-          console.log("Greskaaaaaaaaaaaaaa");
+          console.log("Failed to load the image");
           return "-"
         }
         return res.json();
       })
       .then((data) =>{ 
         setSlika(data.image_url)
-        console.log("Prosledjena slika: ");
+        console.log("Image URL:");
         console.log(data.image_url);
       })
       .catch((err) => console.error(err));
@@ -41,7 +41,7 @@ export default function TestPage() {
     forma.append("slika", fajl);   // isto ime kao u Flask-u
 
     const res = await fetch("/api/upload", { method: "POST", body: forma });
-    if (!res.ok) return console.error("Upload nije uspeo");
+    if (!res.ok) return console.error("Image upload failed");
 
     const data = await res.json();
     setSlikaUpload(data.image_url);
@@ -53,12 +53,12 @@ export default function TestPage() {
     ))}
 
     <div>
-      {slika && <img src={slika} alt="Tri psa" width={400} crossOrigin="anonymous" />}
+      {slika && <img src={slika} alt="Three dogs" width={400} crossOrigin="anonymous" />}
     </div>
 
     <div>
       <input type="file" accept="image/*" onChange={posalji} />
-      {slikaUpload && <img src={slikaUpload} alt="Uploadovana slika" width={400} crossOrigin="anonymous" />}
+      {slikaUpload && <img src={slikaUpload} alt="Uploaded image" width={400} crossOrigin="anonymous" />}
     </div>
   </div>
   
