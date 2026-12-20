@@ -27,6 +27,14 @@ def create_favorite_trail_blueprint(
 
         return jsonify(message=res.message), 201
 
+    @bp.delete("/<int:trail_id>/favorite")
+    @logged_in
+    def remove_favorite(trail_id: int):
+        if not get_favorite_service().remove_favorite(int(get_jwt()["sub"]), trail_id):
+            return jsonify(message="Trail is not in favorites"), 404
+
+        return jsonify(message="Removed from favorites"), 200
+
     @bp.get("/favorites")
     @logged_in
     def list_favorites():

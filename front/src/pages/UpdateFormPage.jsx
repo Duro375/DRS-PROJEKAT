@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { getTrailById, updateTrail } from "../api/trailApi";
+import { getTags, getTrailById, updateTrail } from "../api/trailApi";
 import "./TrailsPage.css";
 import "./TrailFormPage.css";
 
@@ -11,6 +11,14 @@ export default function UpdateFormPage() {
   const navigate = useNavigate();
   const [trail, setTrail] = useState(null); // staza sa backenda; null dok ne stigne
   const [error, setError] = useState(null);
+  const [tags, setTags] = useState([]); // sve oznake sa backenda
+
+  // pri otvaranju forme ucita sve oznake, da bi kvadratici imali pravi id iz baze
+  useEffect(() => {
+    getTags()
+      .then((data) => setTags(data))
+      .catch((err) => setError(err.message || "Could not load tags."));
+  }, []);
 
   // pri otvaranju stranice ucita stazu koja se menja
   useEffect(() => {
@@ -22,7 +30,10 @@ export default function UpdateFormPage() {
   // isto kao kod dodavanja, samo updateTrail sa id-jem
   function handleSubmit(e) {
     e.preventDefault();
-    const data = Object.fromEntries(new FormData(e.target.form));
+    const formData = new FormData(e.target.form);
+    const data = Object.fromEntries(formData);
+    // sve stiklirane oznake (fromEntries bi zadrzao samo poslednju), kao brojevi
+    data.tag_ids = formData.getAll("tag_ids").map(Number);
     // polja sa brojevima: tekst u broj, a prazno u null
     ["length_km", "total_ascent_m", "highest_point_m", "highest_point_latitude", "highest_point_longitude", "estimated_duration_min", "recommended_group_size"]
       .forEach((key) => { data[key] = data[key] === "" ? null : Number(data[key]); });
@@ -155,14 +166,15 @@ export default function UpdateFormPage() {
           <h2 className="trail-form-section">Image</h2>
           <input type="file" name="image" accept="image/*" />
 
-          {/* oznake su za sada napisane rucno; kasnije dolaze sa backenda (getTags) */}
+          {/* po jedan kvadratic za svaku oznaku; stiklirane su one koje staza vec ima */}
           <h2 className="trail-form-section">Tags</h2>
           <div className="trail-form-tags">
-            <label><input type="checkbox" /> Marked trail</label>
-            <label><input type="checkbox" /> Water source</label>
-            <label><input type="checkbox" /> Mountain lodge</label>
-            <label><input type="checkbox" /> Child friendly</label>
-            <label><input type="checkbox" /> Pets allowed</label>
+            {tags.map((tag) => (
+              <label key={tag.id}>
+                <input type="checkbox" name="tag_ids" value={tag.id}
+                  defaultChecked={trail.tags.some((t) => t.id === tag.id)} /> {tag.name.replaceAll("_", " ")}
+              </label>
+            ))}
           </div>
 
           <div className="trail-form-actions">

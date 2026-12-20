@@ -154,6 +154,42 @@ body:has(.trails-page) {
   color: var(--tab-foreground);
 }
 
+/* Srce za omiljene: krug u levom gornjem uglu slike, naspram znacke tezine */
+.trail-card-favorite {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: color-mix(in srgb, white 85%, transparent);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.trail-card-favorite:hover {
+  transform: scale(1.1);
+}
+
+/* prazno srce: samo obris u boji naslova */
+.trail-card-favorite svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: var(--tab-foreground);
+  stroke-width: 2;
+}
+
+/* popunjeno srce kad je staza u omiljenim */
+.trail-card-favorite-active svg {
+  fill: #b3261e;
+  stroke: #b3261e;
+}
+
 .trail-card-badge-easy {
   background: var(--tab-background);
 }
@@ -178,6 +214,16 @@ body:has(.trails-page) {
   line-height: 1.25;
   letter-spacing: 0.02em;
   text-transform: uppercase;
+}
+
+/* naziv je link ka detaljima: ista boja kao naslov, podvuce se tek na hover */
+.trail-card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.trail-card-title a:hover {
+  text-decoration: underline;
 }
 
 /* tip > duzina > uspon, u tamnijoj zlatnoj (umesto plave sa primera) */

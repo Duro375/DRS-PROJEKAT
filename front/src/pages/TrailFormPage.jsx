@@ -1,8 +1,8 @@
 import "./TrailsPage.css";
 import "./TrailFormPage.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { addTrail } from "../api/trailApi";
+import { addTrail, getTags } from "../api/trailApi";
 
 // Forma za dodavanje staze (kasnije i za izmenu). Za sada samo izgled, bez logike.
 // Klasa "trails-page" daje istu pozadinu sa planinama kao na listi staza (pravilo je u TrailsPage.css).
@@ -10,6 +10,15 @@ export default function TrailFormPage() {
 
   const navigate = useNavigate();
   const [error, setError] = useState(null);
+  const [tags, setTags] = useState([]); // sve oznake sa backenda
+
+  // pri otvaranju forme ucita sve oznake, da bi kvadratici imali pravi id iz baze
+  useEffect(() => {
+    getTags()
+      .then((data) => setTags(data))
+      .catch((err) => setError(err.message || "Could not load tags."));
+  }, []);
+
   const [form, setForm] = useState({
   name: "",
   mountain_range: "",
@@ -31,7 +40,10 @@ export default function TrailFormPage() {
   
   function handleSubmit(e) {
   e.preventDefault();
-  const data = Object.fromEntries(new FormData(e.target.form));
+  const formData = new FormData(e.target.form);
+  const data = Object.fromEntries(formData);
+  // sve stiklirane oznake (fromEntries bi zadrzao samo poslednju), kao brojevi
+  data.tag_ids = formData.getAll("tag_ids").map(Number);
   ["length_km", "total_ascent_m", "highest_point_m", "highest_point_latitude", "highest_point_longitude", "estimated_duration_min", "recommended_group_size"]
     .forEach((key) => { data[key] = data[key] === "" ? null : Number(data[key]); });
   addTrail(data)
@@ -152,14 +164,14 @@ export default function TrailFormPage() {
           <h2 className="trail-form-section">Image</h2>
           <input type="file" name="image" accept="image/*" />
 
-          {/* oznake su za sada napisane rucno; kasnije dolaze sa backenda (getTags) */}
+          {/* po jedan kvadratic za svaku oznaku sa backenda */}
           <h2 className="trail-form-section">Tags</h2>
           <div className="trail-form-tags">
-            <label><input type="checkbox" /> Marked trail</label>
-            <label><input type="checkbox" /> Water source</label>
-            <label><input type="checkbox" /> Mountain lodge</label>
-            <label><input type="checkbox" /> Child friendly</label>
-            <label><input type="checkbox" /> Pets allowed</label>
+            {tags.map((tag) => (
+              <label key={tag.id}>
+                <input type="checkbox" name="tag_ids" value={tag.id} /> {tag.name.replaceAll("_", " ")}
+              </label>
+            ))}
           </div>
 
           <div className="trail-form-actions">

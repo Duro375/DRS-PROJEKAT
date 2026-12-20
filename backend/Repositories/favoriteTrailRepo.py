@@ -28,3 +28,12 @@ class FavoriteTrailRepository:
 
     def get_favorite_trails(self, user_id: int) -> list[FavoriteTrail]:
         return list(self.db.scalars(select(FavoriteTrail).where(FavoriteTrail.user_id == user_id)).all())
+
+    # kljuc je par (user_id, trail_id); vraca False ako staza nije bila u omiljenim
+    def delete_trail(self, user_id: int, trail_id: int) -> bool:
+        favorite = self.db.get(FavoriteTrail, (user_id, trail_id))
+        if not favorite:
+            return False
+        self.db.delete(favorite)
+        self.db.commit()
+        return True

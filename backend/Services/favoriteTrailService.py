@@ -20,3 +20,6 @@ class FavoriteTrailService:
 
     def list_favorites(self, user_id: int) -> list[FavoriteTrail]:
         return self.favorite_repo.get_favorite_trails(user_id)
+
+    def remove_favorite(self, user_id: int, trail_id: int) -> bool:
+        return self.favorite_repo.delete_trail(user_id, trail_id)

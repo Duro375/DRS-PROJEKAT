@@ -23,7 +23,6 @@ const readerNav = [
 const authorNav = [
   { to: "/test", label: "Test Data (remove later)" },
   { to: "/trails", label: "Trails" },
-  { to: "/your_trails", label: "Your Trails" },
 ]
 
 const adminNav = [

@@ -14,6 +14,18 @@ export async function addFavorite(trailId) {
     return data.message;
 }
 
+export async function removeFavorite(trailId) {
+    const response = await fetch(`${TRAILS_API}/${trailId}/favorite`, {
+        method: "DELETE",
+        headers: authHeaders(),
+    });
+    const data = await response.json();
+    if (!response.ok) {
+        throw new Error(data.message);
+    }
+    return data.message;
+}
+
 export async function getFavorites() {
     const response = await fetch(`${TRAILS_API}/favorites`, { headers: authHeaders() });
     const data = await response.json();

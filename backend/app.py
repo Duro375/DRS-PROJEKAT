@@ -54,7 +54,7 @@ url = URL.create(
     database=os.environ["DB_NAME"],
     query={"sslmode": "require"},
 )
-engine = create_engine(url, pool_pre_ping=True)
+engine = create_engine(url, pool_recycle=300)
 # sessionLocal se koristi da bude kao jedna sessija nad bazom po zahtevu
 SessionLocal = sessionmaker(bind=engine)
 
