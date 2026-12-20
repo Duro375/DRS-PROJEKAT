@@ -6,7 +6,10 @@ import TestPage from "./pages/TestPage"
 import AdminPage from "./pages/TestAdmin"
 import ProtectedRoute from "../components/protected_route/ProtectedRoute";
 import LandingPage from "./pages/LandingPage"
+import TrailsPage from "./pages/TrailsPage";
+import TrailFormPage from "./pages/TrailFormPage";
 import Layout from "../components/layout/Layout";
+import UpdateFormPage from './pages/UpdateFormPage';
 
 // Tu se registruju sve rute koje su dostupne u aplikaciji. Za svaku rutu se navodi putanja i komponenta koja se prikazuje kada korisnik poseti tu putanju.
 // Rute se registruju u <ProtectedRoute> komponenti koja proverava da li korisnik ima pristup toj ruti. Ako korisnik nema pristup, prikazuje se poruka o nedostatku dozvole i dugme za odjavu.
@@ -21,6 +24,9 @@ export default function App() {
       <Route element={<Layout />}>
         <Route path="/test" element={<ProtectedRoute requiredRole="all_roles"><TestPage /></ProtectedRoute>} />
         <Route path="/admin" element={<ProtectedRoute requiredRole="admin"><AdminPage /></ProtectedRoute>} />
+        <Route path="/trails" element={<ProtectedRoute requiredRole="all_roles"><TrailsPage /></ProtectedRoute>} />
+        <Route path="/trails/new" element={<ProtectedRoute requiredRole="author"><TrailFormPage /></ProtectedRoute>} />
+        <Route path="/trails/:id/edit" element={<ProtectedRoute requiredRole="author"><UpdateFormPage /></ProtectedRoute>} />
         <Route path="/" element={<LandingPage />} />
       </Route>
     </Routes>

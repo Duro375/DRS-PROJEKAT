@@ -1,0 +1,126 @@
+/*---------- Forma za stazu ----------*/
+
+/* Samo na ovoj stranici sadrzaj je siri (80rem umesto 64rem), da forma stane vodoravno */
+.layout-main:has(.trail-form-page) > .layout-content {
+  max-width: 80rem;
+}
+
+.trail-form-page {
+  color: var(--tab-foreground);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.trail-form-title {
+  margin: 0 0 1.25rem;
+  font-size: 2.25rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Dve kolone: polja levo (sira), slika i oznake desno; na uskom ekranu jedna ispod druge */
+.trail-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  .trail-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Svetla kartica, ista kao kartice staza */
+.trail-form-card {
+  padding: 1.25rem 1.5rem 1.5rem;
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--background) 55%, white);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--tab-foreground) 15%, transparent);
+}
+
+/* Mali naslov grupe polja */
+.trail-form-section {
+  margin: 1.25rem 0 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--foreground) 65%, var(--tab-foreground));
+}
+
+.trail-form-section:first-child {
+  margin-top: 0;
+}
+
+/* Red polja: sama polja se rasporede po sirini, a na uzem ekranu predju u novi red */
+.trail-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.trail-form-field {
+  flex: 1 1 9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* naziv staze je duzi, pa dobija vise mesta */
+.trail-form-field-wide {
+  flex-grow: 2;
+}
+
+/* Prosta polja: bela, tanka zlatna ivica, zaobljena */
+.trail-form input:not([type="checkbox"]),
+.trail-form select,
+.trail-form textarea {
+  padding: 0.45rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--foreground) 45%, white);
+  border-radius: 0.5rem;
+  background: white;
+  color: var(--tab-foreground);
+  font: inherit;
+  font-weight: 400;
+}
+
+.trail-form textarea {
+  resize: vertical;
+}
+
+.trail-form input:focus,
+.trail-form select:focus,
+.trail-form textarea:focus {
+  outline: 2px solid color-mix(in srgb, var(--tab-foreground) 40%, transparent);
+  outline-offset: 1px;
+}
+
+/* Oznake: kvadratici za stikliranje, jedna ispod druge */
+.trail-form-tags {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.trail-form-tags input {
+  accent-color: var(--tab-foreground);
+}
+
+/* Dugmad desno na dnu kartice (stil dugmica je iz TrailsPage.css) */
+.trail-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.trail-form-actions button {
+  border: none;
+  cursor: pointer;
+}

@@ -2,6 +2,7 @@ import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { getAuthInfo } from "../../utils/auth";
 import logo from "../../src/logo.png";
 import placeholder from "../../src/placeholder.png";
+import Footer from "./Footer";
 
 // U Layour se upisuju razliciti linkovi u zavisnosti od toga da li je korisnik ulogovan i koja mu je uloga.
 // Uglavnom, po ovom primeru se registruju sve rute, i u gornjem tabu se prikazuju u zavisnosti statusa naloga
@@ -110,6 +111,7 @@ export default function Layout() {
         <div className="layout-content">
           <Outlet />
         </div>
+        <Footer />
       </main>
     </div>
   );

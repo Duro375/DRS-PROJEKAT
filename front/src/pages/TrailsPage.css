@@ -1,0 +1,280 @@
+/*---------- Trails ----------*/
+
+/* Samo na stranici sa zaglavljem: .layout-main postaje "kontejner",
+   da bi zaglavlje znalo njegovu sirinu (jedinica cqw ispod). */
+.layout-main:has(.trails-hero) {
+  container-type: inline-size;
+}
+
+/* Slika planina je pozadina cele stranice (samo na stranici sa stazama).
+   fixed: slika stoji u mestu, a kartice se pomeraju preko nje.
+   Preko slike ide providan sloj boje stranice, da bude malo izbledela. */
+body:has(.trails-page) {
+  background:
+    linear-gradient(
+      color-mix(in srgb, var(--background) 35%, transparent),
+      color-mix(in srgb, var(--background) 35%, transparent)
+    ),
+    url("../trails-hero.jpg") center 35% / cover no-repeat fixed;
+}
+
+/* Zaglavlje sa naslovom, od leve do desne ivice ekrana.
+   .layout-content je uzak (najvise 64rem) i centriran, pa se zaglavlje sa obe strane
+   prosiri za razliku: 50% (pola sirine sadrzaja) - 50cqw (pola sirine .layout-main).
+   -2rem gore ponistava padding iz .layout-content, pa naslov krece odmah ispod menija. */
+.trails-hero {
+  /* stalna visina, da razmak izmedju naslova i kartica bude isti na svakom ekranu */
+  min-height: 14rem;
+  margin-top: -2rem;
+  margin-inline: calc(50% - 50cqw);
+  padding: 2rem max(2rem, calc(50cqw - 50%)) 0;
+  /* naslov je malo levlje od kolone sadrzaja, ali nikad blize ivici od 2rem */
+  padding-left: max(2rem, calc(50cqw - 50% - 7.5rem));
+}
+
+/* Naslov u dva reda sa zlatnom linijom izmedju.
+   Font bez serifa (sistemski, nista se ne preuzima), sve velikim slovima. */
+.trails-hero-title {
+  margin: 0;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--tab-foreground);
+}
+
+.trails-hero-title-main {
+  font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+/* Linija je malo sira od teksta i pri ucitavanju se razvuce sleva nadesno */
+.trails-hero-title-line {
+  align-self: stretch;
+  height: clamp(0.3rem, 0.45vw, 0.4rem);
+  margin: 0.3rem -0.7rem 0.45rem;
+  /* zlatna, malo zatamnjena zelenom, sa tankom senkom da se odvoji od neba */
+  background: color-mix(in srgb, var(--foreground) 80%, var(--tab-foreground));
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--tab-foreground) 60%, transparent);
+  transform-origin: left;
+  animation: trails-line-grow 0.9s ease-out 0.2s both;
+}
+
+/* Razmak posle poslednjeg slova (letter-spacing) se ponistava, da red ostane centriran */
+.trails-hero-title-sub {
+  font-size: clamp(0.85rem, 1.3vw, 1.1rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  margin-right: -0.18em;
+}
+
+@keyframes trails-line-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Ko je u sistemu iskljucio animacije, vidi liniju odmah */
+@media (prefers-reduced-motion: reduce) {
+  .trails-hero-title-line {
+    animation: none;
+  }
+}
+
+/*---------- Lista staza (kartice) ----------*/
+
+.trails-error {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: rgb(239 68 68 / 0.15);
+  color: #880000;
+}
+
+/* Mreza sama slaze 4, 3, 2 ili 1 karticu u red, prema sirini ekrana */
+.trails-grid {
+  display: grid;
+  /* kartica je siroka izmedju 13rem i 15rem, pa ne raste na sirokom ekranu */
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 15rem));
+  /* kolone su na sredini, pa je prazan prostor levo i desno jednak */
+  justify-content: center;
+  gap: 1.5rem;
+  /* prvi red kartica pocinje malo iznad dna zaglavlja */
+  margin-top: -4.5rem;
+  /* kartice idu od leve do desne ivice ekrana (isti trik kao kod zaglavlja), sa razmakom 2rem */
+  margin-inline: calc(50% - 50cqw);
+  padding-inline: 2rem;
+}
+
+/* kolona: slika gore, tekst ispod rasteze do dna kartice (da dugmad mogu na dno) */
+.trail-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--background) 55%, white);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--tab-foreground) 15%, transparent);
+  color: var(--tab-foreground);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.trail-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--tab-foreground) 22%, transparent);
+}
+
+/* relative: da znacka moze da stoji u uglu slike (position: absolute) */
+.trail-card-image {
+  position: relative;
+  /* visina slike prati visinu ekrana (manji ekran, niza slika) */
+  height: clamp(6.5rem, 16vh, 10rem);
+}
+
+.trail-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Znacka tezine: easy zelena, moderate zlatna, hard tamnozelena */
+.trail-card-badge {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  background: var(--foreground);
+  color: var(--tab-foreground);
+}
+
+.trail-card-badge-easy {
+  background: var(--tab-background);
+}
+
+.trail-card-badge-hard {
+  background: var(--tab-foreground);
+  color: var(--background);
+}
+
+.trail-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.9rem 1rem 1rem;
+}
+
+.trail-card-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* tip > duzina > uspon, u tamnijoj zlatnoj (umesto plave sa primera) */
+.trail-card-meta {
+  margin: 0;
+  font-size: 0.9rem;
+  color: color-mix(in srgb, var(--foreground) 65%, var(--tab-foreground));
+}
+
+/* veliko pocetno slovo samo za tip staze, ne za "km" i "m" */
+.trail-card-type {
+  text-transform: capitalize;
+}
+
+.trail-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trail-card-tag {
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  background: color-mix(in srgb, var(--tab-background) 45%, transparent);
+}
+
+/*---------- Red sa dugmicima iznad kartica ----------*/
+
+/* Zauzima ceo prvi red mreze, pa je poravnat sa karticama; dugmici su desno */
+.trails-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.trails-button {
+  padding: 0.55rem 1.2rem;
+  border-radius: 999px;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--tab-foreground);
+  background: color-mix(in srgb, var(--background) 55%, white);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--tab-foreground) 15%, transparent);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.trails-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--tab-foreground) 22%, transparent);
+}
+
+/* glavno dugme (dodavanje) je tamnozeleno, da se istakne */
+.trails-button-primary {
+  background: var(--tab-foreground);
+  color: var(--background);
+}
+
+/*---------- Edit i Delete na kartici (samo za autora staze) ----------*/
+
+/* margin-top: auto gura dugmad na dno kartice, pa su na istoj visini u celom redu */
+.trail-card-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.25rem;
+}
+
+.trail-card-button {
+  padding: 0.3rem 0.9rem;
+  border: none;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  color: var(--tab-foreground);
+  background: color-mix(in srgb, var(--tab-background) 45%, transparent);
+}
+
+.trail-card-button:hover {
+  background: color-mix(in srgb, var(--tab-background) 75%, transparent);
+}
+
+/* brisanje je crvenkasto, da se razlikuje od izmene */
+.trail-card-button-delete {
+  color: #880000;
+  background: rgb(239 68 68 / 0.12);
+}
+
+.trail-card-button-delete:hover {
+  background: rgb(239 68 68 / 0.25);
+}

@@ -1,6 +1,6 @@
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
 from Models.result import ResultType, Result
 from decimal import Decimal
@@ -26,7 +26,7 @@ class TrailRepository:
         return Result[Trail](ResultType.success, "Created new trail", trail)
     
     def list_trails(self) -> List[Trail]:
-        return list(self.db.scalars(select(Trail).order_by(Trail.id)).all())
+        return list(self.db.scalars(select(Trail).options(selectinload(Trail.tags)).order_by(Trail.id)).all())
 
     def get_trail(self, trail_id: int) -> Trail | None:
         return self.db.get(Trail, trail_id)

@@ -1,0 +1,118 @@
+/*---------- Footer ----------*/
+
+/* Da footer bude na dnu ekrana i kad je stranica kratka:
+   .layout-main postaje kolona, a sadrzaj (.layout-content) zauzme sav slobodan prostor.
+   Sirina sadrzaja ostaje ista kao ranije (najvise 64rem, centrirano). */
+.layout-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.layout-main > .layout-content {
+  flex: 1 0 auto;
+  width: calc(100% - 4rem);
+}
+
+/* Boje su uzete sa neba sa slike staza: gore skoro kao pozadina stranice, dole toplija breskva */
+.site-footer {
+  flex-shrink: 0;
+  padding: 2rem 1.5rem 1rem;
+  background: linear-gradient(to bottom, #F8D38B, #DBA777);
+  border-top: 1px solid color-mix(in srgb, var(--tab-foreground) 25%, transparent);
+  color: var(--tab-foreground);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.site-footer-inner {
+  max-width: 64rem;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.site-footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 10rem;
+}
+
+.site-footer-brand {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.site-footer-heading {
+  margin: 0 0 0.2rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.site-footer-text {
+  margin: 0;
+  font-size: 0.95rem;
+  color: color-mix(in srgb, var(--tab-foreground) 75%, transparent);
+}
+
+.site-footer-link {
+  font-size: 0.95rem;
+  color: var(--tab-foreground);
+  text-decoration: none;
+}
+
+.site-footer-link:hover {
+  text-decoration: underline;
+}
+
+.site-footer-copy {
+  max-width: 64rem;
+  margin: 1.5rem auto 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid color-mix(in srgb, var(--tab-foreground) 20%, transparent);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* Na telefonu footer je nizi: bez kolone sa opisom
+   (ime sajta ostaje u redu sa ©), dve kolone jedna pored druge, sitnija slova */
+@media (max-width: 600px) {
+  .site-footer {
+    padding: 0.6rem 1rem 0.4rem;
+  }
+
+  .site-footer-inner {
+    flex-wrap: nowrap;
+    justify-content: space-around;
+    gap: 1rem;
+  }
+
+  .site-footer-column {
+    min-width: 0;
+    gap: 0.1rem;
+  }
+
+  .site-footer-column:first-child {
+    display: none;
+  }
+
+  .site-footer-heading {
+    margin: 0;
+    font-size: 0.7rem;
+  }
+
+  .site-footer-text,
+  .site-footer-link {
+    font-size: 0.8rem;
+  }
+
+  .site-footer-copy {
+    margin-top: 0.4rem;
+    padding-top: 0.3rem;
+    font-size: 0.75rem;
+  }
+}
