@@ -3,6 +3,7 @@ import { getAuthInfo } from "../../utils/auth";
 import logo from "../../src/logo.png";
 import placeholder from "../../src/placeholder.png";
 import Footer from "./Footer";
+import { authHeaders } from "../../src/api/request";
 
 // U Layour se upisuju razliciti linkovi u zavisnosti od toga da li je korisnik ulogovan i koja mu je uloga.
 // Uglavnom, po ovom primeru se registruju sve rute, i u gornjem tabu se prikazuju u zavisnosti statusa naloga
@@ -48,6 +49,17 @@ export default function Layout() {
     localStorage.removeItem("token");
     navigate("/", { replace: true });
   };
+
+  const promoteRequest = ()=>
+  {
+      fetch("/api/request", { headers: authHeaders(), method: "POST" })
+      .then((res) => {
+        if (!res.ok) console.error("Request failed")
+        return res.json();
+      })
+      .then((data) => console.log(data))
+      .catch((err) => console.error(err));
+  }
 
   return (
     <div className="layout">
@@ -96,6 +108,14 @@ export default function Layout() {
                 </button>
               </div>
             )}
+
+            { (isAuthenticated && (role === "reader")) && 
+              <button 
+                  onClick={ promoteRequest }
+                  className="layout-auth-button">
+                    Promote Request
+              </button>
+            }
 
             <button
               onClick={isAuthenticated ? logout : () => navigate("/login")}

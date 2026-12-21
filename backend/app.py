@@ -25,6 +25,7 @@ from Controllers.commentController import create_comment_blueprint
 from Controllers.favoriteTrailController import create_favorite_trail_blueprint
 from Controllers.ratingController import create_rating_blueprint
 from Controllers.trailController import create_trail_blueprint
+from Controllers.requestController import create_request_blueprint
 
 from Services.authService import AuthService
 from Services.commentService import CommentService
@@ -46,9 +47,10 @@ load_dotenv("/etc/secrets/secrets.env")                # za render
 
 # ovo za resis, db i cloudinary treba u posebne fajlove ali mrzi da menjam putanje za os.environ
 
-sender = EmailManager()
-print("saljem")
-sender.send("Heloooooooooooooo", "sta ima lololoollo", ["nnebojsa26@gmail.com"])
+#primer slanja
+#sender = EmailManager()
+#print("saljem")
+#sender.send("Heloooooooooooooo", "sta ima lololoollo", ["nnebojsa26@gmail.com"])
 
 # za bazu, koristi se sqlalchemy
 url = URL.create(
@@ -127,7 +129,7 @@ app.register_blueprint(create_trail_blueprint(rdb, get_trail_service, get_tag_se
 app.register_blueprint(create_rating_blueprint(rdb, get_rating_service))
 app.register_blueprint(create_favorite_trail_blueprint(rdb, get_favorite_trail_service))
 app.register_blueprint(create_comment_blueprint(rdb, get_comment_service))
-
+app.register_blueprint(create_request_blueprint(rdb))
 
 
 
