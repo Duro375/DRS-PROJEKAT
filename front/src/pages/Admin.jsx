@@ -160,23 +160,40 @@ export default function AdminPage() {
   };
 
   return (
-    <section className="admin-users" aria-busy={loading}>
-      <h1>User Management</h1>
-      {loading && <p role="status">Loading users...</p>}
-      {error && <p className="admin-users-error" role="alert">{error}</p>}
+    <section className="admin-page admin-users" aria-busy={loading}>
+      <header className="admin-page-header">
+        <div>
+          <h1>User management</h1>
+        </div>
+      </header>
+      {loading && (
+        <p className="admin-feedback admin-feedback-neutral" role="status">
+          Loading users...
+        </p>
+      )}
+      {error && (
+        <p className="admin-feedback admin-feedback-error" role="alert">
+          {error}
+        </p>
+      )}
       {successMessage && (
-        <p className="admin-users-success" role="status">{successMessage}</p>
+        <p className="admin-feedback admin-feedback-success" role="status">
+          {successMessage}
+        </p>
       )}
       {!loading && !error && users.length === 0 && (
-        <p>No registered users.</p>
+        <div className="admin-empty-state">
+          <h2>No registered users</h2>
+          <p>New accounts will appear here.</p>
+        </div>
       )}
       {!loading && users.length > 0 && (
-        <>
-          <p>Total users: {users.length}</p>
+        <div className="admin-surface">
           <div className="admin-users-table-wrapper">
             <table className="admin-users-table">
               <thead>
                 <tr>
+                  <th scope="col">No.</th>
                   <th scope="col">ID</th>
                   <th scope="col">First name</th>
                   <th scope="col">Last name</th>
@@ -186,18 +203,24 @@ export default function AdminPage() {
                 </tr>
               </thead>
               <tbody>
-                {users.map((user) => (
+                {users.map((user, index) => (
                   <tr key={user.id}>
+                    <td>{index + 1}</td>
                     <td>{user.id}</td>
                     <td>{user.first_name}</td>
                     <td>{user.last_name}</td>
                     <td>{user.email}</td>
-                    <td>{user.role}</td>
+                    <td>
+                      <span className={`admin-role-badge admin-role-${user.role}`}>
+                        {user.role}
+                      </span>
+                    </td>
                     <td>
                       {currentUserId !== null &&
                         String(user.id) !== currentUserId && (
                           <button
                             type="button"
+                            className="admin-button admin-button-hard"
                             disabled={deletingUserId !== null}
                             onClick={() => {
                               setError(null);
@@ -214,7 +237,7 @@ export default function AdminPage() {
               </tbody>
             </table>
           </div>
-        </>
+        </div>
       )}
       {userToDelete && (
         <DeleteUserDialog

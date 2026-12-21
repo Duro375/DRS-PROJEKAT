@@ -3,6 +3,7 @@ from dotenv import load_dotenv
 from pathlib import Path
 from datetime import datetime
 
+from flask_sock import Sock
 from flask import Flask, g
 from flask import request
 from flask_jwt_extended import JWTManager
@@ -15,6 +16,8 @@ import cloudinary.uploader
 
 import redis
 
+from Help.emailManager import EmailManager
+
 from Models.testModel import Test
 
 from Controllers.authController import create_auth_blueprint
@@ -23,6 +26,7 @@ from Controllers.commentController import create_comment_blueprint
 from Controllers.favoriteTrailController import create_favorite_trail_blueprint
 from Controllers.ratingController import create_rating_blueprint
 from Controllers.trailController import create_trail_blueprint
+from Controllers.requestController import create_request_blueprint
 
 from Services.authService import AuthService
 from Services.commentService import CommentService
@@ -43,6 +47,12 @@ load_dotenv(Path(__file__).with_name("secrets.env"))   # lokalno
 load_dotenv("/etc/secrets/secrets.env")                # za render
 
 # ovo za resis, db i cloudinary treba u posebne fajlove ali mrzi da menjam putanje za os.environ
+
+
+#primer slanja
+#sender = EmailManager()
+#print("saljem")
+#sender.send("Heloooooooooooooo", "sta ima lololoollo", ["nnebojsa26@gmail.com"])
 
 # za bazu, koristi se sqlalchemy
 url = URL.create(
@@ -79,6 +89,10 @@ rdb = redis.Redis(
 app = Flask(__name__)
 app.config["JWT_SECRET_KEY"] = os.environ["JWT_SECRET_KEY"]
 JWTManager(app)
+
+# za sockets
+sock = Sock(app)
+
 
 # kontrola sessija nad bazom, jedna sesija po zahtevu
 def get_db():
@@ -121,7 +135,9 @@ app.register_blueprint(create_trail_blueprint(rdb, get_trail_service, get_tag_se
 app.register_blueprint(create_rating_blueprint(rdb, get_rating_service))
 app.register_blueprint(create_favorite_trail_blueprint(rdb, get_favorite_trail_service))
 app.register_blueprint(create_comment_blueprint(rdb, get_comment_service))
-
+app.register_blueprint(
+    create_request_blueprint(rdb, sock, get_admin_repository)
+)
 
 
 

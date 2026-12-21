@@ -3,7 +3,8 @@ import { LoginForm } from '../components/auth/LoginForm';
 import { RegisterForm } from '../components/auth/RegisterForm';
 import { Routes, Route, Navigate } from "react-router-dom";
 import TestPage from "./pages/TestPage"
-import AdminPage from "./pages/TestAdmin"
+import AdminPage from "./pages/Admin"
+import RequestList from "./pages/AdminRequests"
 import ProtectedRoute from "../components/protected_route/ProtectedRoute";
 import LandingPage from "./pages/LandingPage"
 import TrailsPage from "./pages/TrailsPage";
@@ -26,6 +27,7 @@ export default function App() {
       <Route element={<Layout />}>
         <Route path="/test" element={<ProtectedRoute requiredRole="all_roles"><TestPage /></ProtectedRoute>} />
         <Route path="/admin" element={<ProtectedRoute requiredRole="admin"><AdminPage /></ProtectedRoute>} />
+        <Route path="/admin/requests" element={<ProtectedRoute requiredRole="admin"><RequestList /></ProtectedRoute>} />
         <Route path="/trails" element={<ProtectedRoute requiredRole="all_roles"><TrailsPage /></ProtectedRoute>} />
         <Route path="/trails/:id" element={<ProtectedRoute requiredRole="all_roles"><TrailDetailsPage /></ProtectedRoute>} />
         <Route path="/trails/new" element={<ProtectedRoute requiredRole="author"><TrailFormPage /></ProtectedRoute>} />

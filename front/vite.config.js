@@ -15,6 +15,10 @@ export default defineConfig({
     proxy: {
       // later change with hosted addres for flask
       '/api': 'http://127.0.0.1:5000',
+      '/ws': {
+        target: 'ws://127.0.0.1:5000',
+        ws: true,
+      },
     },
   },
 })
