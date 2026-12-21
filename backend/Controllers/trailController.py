@@ -1,3 +1,6 @@
+import cloudinary
+import cloudinary.uploader
+
 from decimal import Decimal, InvalidOperation
 from typing import Callable
 
@@ -96,6 +99,7 @@ def _trail_to_dict(trail):
         "route_description": trail.route_description,
         "image_id": trail.image_id,
         "tags": [{"id": tag.id, "name": tag.name} for tag in trail.tags],
+        "image_url": cloudinary.CloudinaryImage(trail.image_id).build_url(secure=True) if trail.image_id else None,
     }
 
 def create_trail_blueprint(
@@ -174,5 +178,20 @@ def create_trail_blueprint(
     def list_tags():
         tags = get_tag_service().list_tags()
         return jsonify(tags=[{"id": tag.id, "name": tag.name} for tag in tags]), 200
+    
+    @bp.post("/upload")
+    @author_only
+    def upload():
+        file = request.files.get("image")
+
+        if not file:
+            return {"message": "Image was not provided"}, 400
+
+        result = cloudinary.uploader.upload(file)
+
+        idImage = result["public_id"] 
+        urlImage = result["secure_url"]
+
+        return {"image_id": idImage}, 201
 
     return bp

@@ -66,3 +66,18 @@ export async function getTags() {
     }
     return data.tags;
 }
+
+export async function uploadImage(file) {
+    const formData = new FormData();
+    formData.append("image", file);
+    const response = await fetch(`${TRAILS_API}/upload`, {
+        method: "POST",
+        headers: { ...authHeaders()},
+        body: formData
+    })
+    const data = await response.json();
+    if(!response.ok) {
+        throw new Error(data.message);
+    }
+    return data.image_id;
+}

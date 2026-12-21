@@ -79,7 +79,7 @@ export default function TrailDetailsPage() {
     <div className="trails-page trail-details-page">
       {/* velika slika sa nazivom staze preko donjeg dela; slika je zamenska dok ne bude upload-a */}
       <section className="trail-details-hero">
-        <img src={placeholderImage} alt="" />
+        <img src={trail.image_url || placeholderImage} alt="" />
         <span className={`trail-card-badge trail-card-badge-${trail.difficulty}`}>{trail.difficulty}</span>
         <div className="trail-details-hero-text">
           <h1 className="trail-details-title">{trail.name}</h1>

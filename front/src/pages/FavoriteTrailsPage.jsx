@@ -36,7 +36,7 @@ export default function FavoriteTrailsPage() {
         {trails.map((trail) => (
           <article key={trail.id} className="trail-card">
             <div className="trail-card-image">
-              <img src={placeholderImage} alt="" />
+              <img src={trail.image_url || placeholderImage} alt="" />
               <span className={`trail-card-badge trail-card-badge-${trail.difficulty}`}>
                 {trail.difficulty}
               </span>
