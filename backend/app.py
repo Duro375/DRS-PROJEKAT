@@ -3,6 +3,7 @@ from dotenv import load_dotenv
 from pathlib import Path
 from datetime import datetime
 
+from flask_sock import Sock
 from flask import Flask, g
 from flask import request
 from flask_jwt_extended import JWTManager
@@ -47,6 +48,7 @@ load_dotenv("/etc/secrets/secrets.env")                # za render
 
 # ovo za resis, db i cloudinary treba u posebne fajlove ali mrzi da menjam putanje za os.environ
 
+
 #primer slanja
 #sender = EmailManager()
 #print("saljem")
@@ -87,6 +89,10 @@ rdb = redis.Redis(
 app = Flask(__name__)
 app.config["JWT_SECRET_KEY"] = os.environ["JWT_SECRET_KEY"]
 JWTManager(app)
+
+# za sockets
+sock = Sock(app)
+
 
 # kontrola sessija nad bazom, jedna sesija po zahtevu
 def get_db():
@@ -129,7 +135,7 @@ app.register_blueprint(create_trail_blueprint(rdb, get_trail_service, get_tag_se
 app.register_blueprint(create_rating_blueprint(rdb, get_rating_service))
 app.register_blueprint(create_favorite_trail_blueprint(rdb, get_favorite_trail_service))
 app.register_blueprint(create_comment_blueprint(rdb, get_comment_service))
-app.register_blueprint(create_request_blueprint(rdb))
+app.register_blueprint(create_request_blueprint(rdb, sock))
 
 
 

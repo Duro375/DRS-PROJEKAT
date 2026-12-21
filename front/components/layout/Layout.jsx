@@ -29,6 +29,7 @@ const authorNav = [
 
 const adminNav = [
   { to: "/admin/", label: "Admin Dashboard" },
+  { to: "/admin/requests", label: "Requests" },
   { to: "/test", label: "Test Data (remove later)" },
   { to: "/trails", label: "Trails" },
 ];
