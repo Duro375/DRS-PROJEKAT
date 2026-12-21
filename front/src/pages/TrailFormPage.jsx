@@ -2,7 +2,7 @@ import "./TrailsPage.css";
 import "./TrailFormPage.css";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { addTrail, getTags } from "../api/trailApi";
+import { addTrail, getTags, uploadImage } from "../api/trailApi";
 
 // Forma za dodavanje staze (kasnije i za izmenu). Za sada samo izgled, bez logike.
 // Klasa "trails-page" daje istu pozadinu sa planinama kao na listi staza (pravilo je u TrailsPage.css).
@@ -42,18 +42,29 @@ export default function TrailFormPage() {
   e.preventDefault();
   const formData = new FormData(e.target.form);
   const data = Object.fromEntries(formData);
-  // sve stiklirane oznake (fromEntries bi zadrzao samo poslednju), kao brojevi
   data.tag_ids = formData.getAll("tag_ids").map(Number);
   ["length_km", "total_ascent_m", "highest_point_m", "highest_point_latitude", "highest_point_longitude", "estimated_duration_min", "recommended_group_size"]
     .forEach((key) => { data[key] = data[key] === "" ? null : Number(data[key]); });
-  addTrail(data)
-    .then(() => navigate("/trails"))
-    .catch((err) => setError(err.message || "Could not save the trail."));
+
+  const file = formData.get("image");
+  delete data.image;
+
+  if (file.size > 0) {
+    uploadImage(file)
+      .then((imageId) => addTrail({ ...data, image_id: imageId }))
+      .then(() => navigate("/trails"))
+      .catch((err) => setError(err.message || "Could not save the trail."));
+  } else {
+    addTrail(data)
+      .then(() => navigate("/trails"))
+      .catch((err) => setError(err.message || "Could not save the trail."));
   }
+}
 
   return (
     <div className="trails-page trail-form-page">
       <h1 className="trail-form-title">Add trail</h1>
+      {error && <p className="trails-error">{error}</p>}
 
       <form className="trail-form">
         {/* leva kolona: sva polja sa podacima o stazi */}

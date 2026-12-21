@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { getTags, getTrailById, updateTrail } from "../api/trailApi";
+import { getTags, getTrailById, updateTrail, uploadImage } from "../api/trailApi";
 import "./TrailsPage.css";
 import "./TrailFormPage.css";
 
@@ -37,9 +37,21 @@ export default function UpdateFormPage() {
     // polja sa brojevima: tekst u broj, a prazno u null
     ["length_km", "total_ascent_m", "highest_point_m", "highest_point_latitude", "highest_point_longitude", "estimated_duration_min", "recommended_group_size"]
       .forEach((key) => { data[key] = data[key] === "" ? null : Number(data[key]); });
-    updateTrail(id, data)
-      .then(() => navigate("/trails"))
-      .catch((err) => setError(err.message || "Could not save the trail."));
+
+    const file = formData.get("image");
+    delete data.image;
+
+    // bez nove slike salje se stari image_id, inace bi staza ostala bez slike
+    if (file.size > 0) {
+      uploadImage(file)
+        .then((imageId) => updateTrail(id, { ...data, image_id: imageId }))
+        .then(() => navigate("/trails"))
+        .catch((err) => setError(err.message || "Could not save the trail."));
+    } else {
+      updateTrail(id, { ...data, image_id: trail.image_id })
+        .then(() => navigate("/trails"))
+        .catch((err) => setError(err.message || "Could not save the trail."));
+    }
   }
 
   // dok staza ne stigne, forma se ne prikazuje (defaultValue radi samo pri prvom prikazu polja)

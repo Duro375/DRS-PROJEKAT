@@ -80,7 +80,7 @@ export default function TrailsPage() {
         {trails.map((trail) => (
           <article key={trail.id} className="trail-card">
             <div className="trail-card-image">
-              <img src={placeholderImage} alt="" />
+              <img src={trail.image_url || placeholderImage} alt="" />
               {/* srce za omiljene; popunjeno ako je staza vec u omiljenim.
                   Nema ga za goste ni na svojim stazama, jer backend to ne dozvoljava */}
               {isAuthenticated && String(trail.user_id) !== userId && (
