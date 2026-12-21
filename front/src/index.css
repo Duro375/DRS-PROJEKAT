@@ -269,14 +269,6 @@ body {
   }
 }
 
-/*---------- Scroll bar ----------*/
-
-* {
-  scrollbar-width: thick;
-  scrollbar-color: var(--background) var(--foreground); /* thumb track */
-  scrollbar-gutter: stable;
-}
-
 /*---------- Protected route design ----------*/
 .protected-route-screen {
   min-height: 50vh;
@@ -317,13 +309,146 @@ body {
   color: color-mix(in srgb, #ff0000 100%, transparent);
 }
 
+/*---------- User profile ----------*/
+
+.user-info-card {
+  display: grid;
+  grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+  width: min(56rem, calc(100% - 2rem));
+  box-sizing: border-box;
+  margin: 3rem auto;
+  padding: 2.5rem;
+  background: var(--foreground);
+  border: 0.5rem solid color-mix(in srgb, var(--background) 50%, transparent);
+  border-radius: 1rem;
+  box-shadow: 0 0 1.5rem color-mix(in srgb, var(--tab-foreground) 25%, transparent);
+}
+
+.user-info-avatar {
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 0.25rem solid color-mix(in srgb, var(--background) 70%, transparent);
+  border-radius: 50%;
+  background: var(--background);
+}
+
+.user-info-avatar-button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.user-info-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.user-info-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  border: 0;
+  background: rgb(0 0 0 / 65%);
+  backdrop-filter: blur(6px);
+  cursor: zoom-out;
+}
+
+.user-info-lightbox img {
+  display: block;
+  max-width: min(90vw, 56rem);
+  max-height: 90vh;
+  border-radius: 1rem;
+  object-fit: contain;
+  box-shadow: 0 0 2rem rgb(0 0 0 / 50%);
+  cursor: default;
+}
+
+.user-info-title {
+  margin: 0 0 1.5rem;
+  color: var(--tab-foreground);
+  font-size: 1.75rem;
+}
+
+.user-info-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+.user-info-detail {
+  min-width: 0;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--background) 60%, transparent);
+  overflow-wrap: anywhere;
+}
+
+.user-info-detail dt {
+  margin-bottom: 0.35rem;
+  color: var(--tab-foreground);
+  font-weight: 700;
+}
+
+.user-info-detail dd {
+  margin: 0;
+  color: var(--tab-foreground);
+}
+
+.user-info-status,
+.user-info-error {
+  width: min(56rem, calc(100% - 2rem));
+  box-sizing: border-box;
+  margin: 3rem auto;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  color: var(--tab-foreground);
+  background: var(--foreground);
+}
+
+.user-info-error {
+  color: #880000;
+  background: rgb(239 68 68 / 0.5);
+}
+
+@media (max-width: 640px) {
+  .user-info-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    padding: 1.5rem;
+  }
+
+  .user-info-avatar {
+    width: min(10rem, 60%);
+    justify-self: center;
+  }
+
+  .user-info-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /*---------- Navigation bar design ----------*/
 
 .layout {
   display: flex;
   flex-direction: column;
-  /* stranica raste sa sadrzajem (a najmanje je visoka kao ekran) i skroluje se ceo prozor */
-  min-height: 100vh;
+  height: 100vh;
+  min-height: 0;
+  overflow: hidden;
   background-color: var(--tab-primary);
 }
 
@@ -445,8 +570,9 @@ body {
 
 .layout-avatar-img {
   display: block;
-  max-width: 100%;
-  height: auto;
+  width: 2rem;
+  height: 2rem;
+  object-fit: cover;
   border-radius: 9999px;
 }
 
@@ -471,7 +597,14 @@ body {
 
 /* Main content */
 .layout-main {
-  flex: 1 0 auto;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.main-scroll {
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-color: var(--background) var(--foreground);
 }
 
 .layout-content {
@@ -944,4 +1077,220 @@ body {
 .delete-user-dialog-actions button:disabled {
   cursor: not-allowed;
   opacity: 0.6;
+}
+
+/*---------- Landing page ----------*/
+
+/* ---------- Layout ---------- */
+
+.container {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-block;
+  padding: 0.65rem 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn--primary {
+  color: var(--background);
+  background: var(--tab-foreground);
+}
+
+.btn--primary:hover {
+  background: color-mix(in srgb, var(--tab-foreground) 82%, var(--tab-background));
+}
+
+.btn--ghost {
+  color: var(--tab-foreground);
+  border-color: color-mix(in srgb, var(--tab-foreground) 45%, transparent);
+  background: transparent;
+}
+
+.btn--ghost:hover {
+  border-color: var(--tab-foreground);
+  color: var(--tab-foreground);
+  background: var(--tab-background);
+}
+
+.btn--lg {
+  padding: 0.85rem 1.75rem;
+  font-size: 1rem;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  user-select: none;
+  padding: 5rem 0 4rem;
+  background:
+    radial-gradient(60rem 24rem at 50% -10%,
+      color-mix(in srgb, var(--tab-background) 35%, transparent),
+      transparent 70%);
+}
+
+.hero__inner {
+  max-width: 48rem;
+  text-align: center;
+  color: var(--tab-foreground);
+}
+
+.hero__title {
+  font-size: clamp(2.25rem, 6vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.hero__lead {
+  margin-top: 1.25rem;
+  font-size: clamp(1.0625rem, 2vw, 1.25rem);
+  color: color-mix(in srgb, var(--tab-foreground) 75%, transparent);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+/* ---------- Feature cards ---------- */
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding-top: 2rem;
+  padding-bottom: 4rem;
+  user-select: none;
+}
+
+.card {
+  padding: 1.75rem;
+  background: color-mix(in srgb, var(--background) 65%, var(--foreground));
+  border: 1px solid color-mix(in srgb, var(--tab-foreground) 25%, transparent);
+  border-radius: 1rem;
+  color: var(--tab-foreground);
+  transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover {
+  border-color: var(--tab-foreground);
+  transform: translateY(-2px);
+}
+
+.card--wide {
+  grid-column: 1 / -1;
+}
+
+.card__title {
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.card p {
+  color: color-mix(in srgb, var(--tab-foreground) 75%, transparent);
+}
+
+.checklist {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.checklist li {
+  position: relative;
+  padding-left: 1.75rem;
+  color: color-mix(in srgb, var(--tab-foreground) 75%, transparent);
+}
+
+.checklist li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--tab-foreground);
+}
+
+.checklist strong {
+  color: var(--tab-foreground);
+}
+
+/* ---------- Call to action ---------- */
+
+.cta {
+  padding: 4.5rem 0;
+  text-align: center;
+  background: color-mix(in srgb, var(--background) 65%, var(--foreground));
+  border-top: 1px solid color-mix(in srgb, var(--tab-foreground) 25%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--tab-foreground) 25%, transparent);
+  color: var(--tab-foreground);
+}
+
+.cta__title {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.cta__text {
+  margin: 0.75rem 0 1.75rem;
+  color: color-mix(in srgb, var(--tab-foreground) 75%, transparent);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 48rem) {
+  .hero {
+    padding: 3.5rem 0 2.5rem;
+  }
+
+  .features {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card--wide {
+    grid-column: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .card,
+  .btn {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
 }

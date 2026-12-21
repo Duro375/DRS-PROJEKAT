@@ -2,12 +2,13 @@ from datetime import date
 from typing import Callable
 
 from flask import Blueprint, jsonify, request
-from flask_jwt_extended import create_access_token, decode_token
+from flask_jwt_extended import create_access_token, decode_token, get_jwt_identity
 
 import redis
 
+from Help.roles import role_required
 from Models.result import ResultType
-from Models.userModel import User
+from Models.userModel import User, UserRole
 from Services.authService import AuthService  # prilagodi putanju
 
 # pomoc pri parsiranju zaglavlja
@@ -55,6 +56,33 @@ def create_auth_blueprint(get_auth_service: Callable[[], AuthService], red: redi
                 "role": user.role.value,
             },
         }
+
+    authenticated_user = role_required(
+        red, UserRole.reader, UserRole.author, UserRole.admin
+    )
+
+    @bp.get("/users/me")
+    @authenticated_user
+    def get_current_user():
+        user = get_auth_service().get_user_by_id(int(get_jwt_identity()))
+        if user is None:
+            return jsonify(message="User not found"), 404
+
+        return jsonify(
+            user={
+                "id": user.id,
+                "first_name": user.first_name,
+                "last_name": user.last_name,
+                "email": user.email,
+                "birth_date": user.birth_date.isoformat() if user.birth_date else None,
+                "gender": user.gender,
+                "country": user.country,
+                "street": user.street,
+                "street_number": user.street_number,
+                "image_id": user.image_id,
+                "role": user.role.value,
+            }
+        )
 
     @bp.post("/register")
     def register():

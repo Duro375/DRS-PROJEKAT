@@ -77,6 +77,9 @@ class AuthService:
 
         return Result[User](ResultType.success, "Login successful", user)
 
+    def get_user_by_id(self, user_id: int) -> User | None:
+        return self.auth_repo.find_by_id(user_id)
+
     # funkcija da proveri da li je string samo prazna mesta, cleanup
     @staticmethod
     def _clean(value: Optional[str]) -> Optional[str]:
