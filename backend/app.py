@@ -15,6 +15,8 @@ import cloudinary.uploader
 
 import redis
 
+from Help.emailManager import EmailManager
+
 from Models.testModel import Test
 
 from Controllers.authController import create_auth_blueprint
@@ -43,6 +45,10 @@ load_dotenv(Path(__file__).with_name("secrets.env"))   # lokalno
 load_dotenv("/etc/secrets/secrets.env")                # za render
 
 # ovo za resis, db i cloudinary treba u posebne fajlove ali mrzi da menjam putanje za os.environ
+
+sender = EmailManager()
+print("saljem")
+sender.send("Heloooooooooooooo", "sta ima lololoollo", ["nnebojsa26@gmail.com"])
 
 # za bazu, koristi se sqlalchemy
 url = URL.create(
