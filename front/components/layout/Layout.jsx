@@ -1,4 +1,5 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { useEffect } from "react";
 import { getAuthInfo } from "../../utils/auth";
 import logo from "../../src/logo.png";
 import placeholder from "../../src/placeholder.png";
@@ -37,6 +38,62 @@ const adminNav = [
 export default function Layout() {
   const navigate = useNavigate();
   const { isAuthenticated, role } = getAuthInfo();
+
+  useEffect(() => {
+    if (!isAuthenticated) return undefined;
+
+    const token = localStorage.getItem("token");
+    if (!token) return undefined;
+
+    let stopped = false;
+    let reconnectTimer;
+    let socket;
+
+    const connect = () => {
+      if (stopped) return;
+      const socketUrl = new URL("/ws/session", window.location.href);
+      socketUrl.protocol = socketUrl.protocol === "https:" ? "wss:" : "ws:";
+      socket = new WebSocket(socketUrl);
+
+      socket.onopen = () => socket.send(token);
+      socket.onmessage = (event) => {
+        try {
+          const message = JSON.parse(event.data);
+          if (message.type !== "session_revoked") return;
+
+          localStorage.removeItem("token");
+          navigate("/login", {
+            replace: true,
+            state: { message: message.message },
+          });
+        } catch (error) {
+          console.error("Invalid session WebSocket message", error);
+        }
+      };
+      socket.onclose = (event) => {
+        if (stopped) return;
+        if (event.code === 1008) {
+          localStorage.removeItem("token");
+          navigate("/login", {
+            replace: true,
+            state: {
+              message: "Your session has ended. Please sign in again.",
+            },
+          });
+          return;
+        }
+        reconnectTimer = window.setTimeout(connect, 3000);
+      };
+    };
+
+    connect();
+    return () => {
+      stopped = true;
+      window.clearTimeout(reconnectTimer);
+      socket?.close();
+    };
+  }, [isAuthenticated, navigate]);
+
   const nav =
     role === "admin"
       ? adminNav

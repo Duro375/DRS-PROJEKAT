@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import logo from "../../src/logo.png";
 
 
@@ -9,6 +9,8 @@ export function LoginForm() {
     const [password, setPassword] = useState("");
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
+    const location = useLocation();
+    const sessionMessage = location.state?.message;
 
     async function handleLogin(event) {
       event.preventDefault();
@@ -52,6 +54,11 @@ export function LoginForm() {
             {error}
           </div>
         )}
+      {sessionMessage && (
+        <div className="login-session-message" role="status">
+          {sessionMessage}
+        </div>
+      )}
 
         <form className="form" onSubmit={handleLogin}>
           <div>

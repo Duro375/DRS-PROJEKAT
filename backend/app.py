@@ -135,7 +135,9 @@ app.register_blueprint(create_trail_blueprint(rdb, get_trail_service, get_tag_se
 app.register_blueprint(create_rating_blueprint(rdb, get_rating_service))
 app.register_blueprint(create_favorite_trail_blueprint(rdb, get_favorite_trail_service))
 app.register_blueprint(create_comment_blueprint(rdb, get_comment_service))
-app.register_blueprint(create_request_blueprint(rdb, sock))
+app.register_blueprint(
+    create_request_blueprint(rdb, sock, get_admin_repository)
+)
 
 
 
