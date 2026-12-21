@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react'
 import { LoginForm } from '../components/auth/LoginForm';
 import { RegisterForm } from '../components/auth/RegisterForm';
 import { Routes, Route, Navigate } from "react-router-dom";
-import TestPage from "./pages/TestPage"
 import AdminPage from "./pages/Admin"
 import RequestList from "./pages/AdminRequests"
 import ProtectedRoute from "../components/protected_route/ProtectedRoute";
@@ -13,6 +12,7 @@ import Layout from "../components/layout/Layout";
 import UpdateFormPage from './pages/UpdateFormPage';
 import FavoriteTrailsPage from "./pages/FavoriteTrailsPage";
 import TrailDetailsPage from "./pages/TrailDetailsPage";
+import UserInfo from "./pages/UserInfo";
 
 // Tu se registruju sve rute koje su dostupne u aplikaciji. Za svaku rutu se navodi putanja i komponenta koja se prikazuje kada korisnik poseti tu putanju.
 // Rute se registruju u <ProtectedRoute> komponenti koja proverava da li korisnik ima pristup toj ruti. Ako korisnik nema pristup, prikazuje se poruka o nedostatku dozvole i dugme za odjavu.
@@ -25,7 +25,6 @@ export default function App() {
       <Route path="/login" element={<LoginForm />} />
       <Route path="/register" element={<RegisterForm />} />
       <Route element={<Layout />}>
-        <Route path="/test" element={<ProtectedRoute requiredRole="all_roles"><TestPage /></ProtectedRoute>} />
         <Route path="/admin" element={<ProtectedRoute requiredRole="admin"><AdminPage /></ProtectedRoute>} />
         <Route path="/admin/requests" element={<ProtectedRoute requiredRole="admin"><RequestList /></ProtectedRoute>} />
         <Route path="/trails" element={<ProtectedRoute requiredRole="all_roles"><TrailsPage /></ProtectedRoute>} />
@@ -33,6 +32,7 @@ export default function App() {
         <Route path="/trails/new" element={<ProtectedRoute requiredRole="author"><TrailFormPage /></ProtectedRoute>} />
         <Route path="/trails/:id/edit" element={<ProtectedRoute requiredRole="author"><UpdateFormPage /></ProtectedRoute>} />
         <Route path="/fav_trails" element={<ProtectedRoute requiredRole="all_roles"><FavoriteTrailsPage /></ProtectedRoute>} />
+        <Route path="/user_info" element={<ProtectedRoute requiredRole="all_roles"><UserInfo /></ProtectedRoute>} />
         <Route path="/" element={<LandingPage />} />
       </Route>
     </Routes>
