@@ -22,6 +22,8 @@ const readerNav = [
 
 const authorNav = [
   { to: "/trails", label: "Trails" },
+  { to: "/fav_trails", label: "Favorite Trails" },
+  { to: "/hike_logs", label: "Hike Logs" },
 ]
 
 const adminNav = [
