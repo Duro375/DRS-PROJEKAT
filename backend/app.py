@@ -2,8 +2,8 @@ import os
 from dotenv import load_dotenv
 from pathlib import Path
 
-load_dotenv("/etc/secrets/secrets.env")                             # for render
-load_dotenv("secrets.env")                                          # for local
+load_dotenv("/etc/secrets/secrets.env")                # for render
+load_dotenv(Path(__file__).with_name("secrets.env"))   # lokalno                                       # for local
 
 from flask_sock import Sock
 from flask import Flask
@@ -35,10 +35,6 @@ from Repositories.favoriteTrailRepo import FavoriteTrailRepository
 from Repositories.ratingRepo import RatingRepository
 from Repositories.tagRepo import TagRepository
 from Repositories.trailRepo import TrailRepository
-
-load_dotenv(Path(__file__).with_name("secrets.env"))   # lokalno
-load_dotenv("/etc/secrets/secrets.env")                # za render
-
 
 
 # za flask app
